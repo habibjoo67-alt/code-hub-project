@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODE HUB — الصلاحيات الأقل وحماية الملفات المدرسية</title>
+  <style>
+    :root {
+      --bg: #111111;
+      --surface: #1b1b1b;
+      --surface-2: #242424;
+      --primary: #7d1725;
+      --primary-hover: #991b2e;
+      --white: #ffffff;
+      --text: #f3f4f6;
+      --muted: #a1a1aa;
+      --border: #2e2e2e;
+      --allow-bg: rgba(22, 163, 74, 0.16);
+      --allow-text: #4ade80;
+      --allow-border: rgba(74, 222, 128, 0.35);
+      --deny-bg: rgba(220, 38, 38, 0.16);
+      --deny-text: #f87171;
+      --deny-border: rgba(248, 113, 113, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(180deg, #0d0d0d 0%, #171717 100%);
+      color: var(--white);
+      padding: 42px 20px 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* شعار CODE HUB */
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+      margin-bottom: 16px;
+      padding: 10px 18px;
+      background: #0b0b0b;
+      border: 1px solid #2b2b2b;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo-code {
+      color: var(--white);
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .logo-hub {
+      background-color: var(--primary);
+      color: var(--white);
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      margin: 6px 0 10px;
+      font-size: 28px;
+      color: var(--white);
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 {
+      color: var(--white);
+      margin-top: 0;
+      border-right: 4px solid var(--primary);
+      padding-right: 12px;
+      font-size: 21px;
+    }
+
+    p {
+      color: var(--text);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .mini-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .mini-box h3 {
+      margin: 0 0 8px;
+      color: var(--white);
+      font-size: 17px;
+    }
+
+    .mini-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: var(--primary);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) {
+      background-color: var(--surface-2);
+    }
+
+    /* قسم المحاكاة */
+    .sim-controls {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .role-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .role-btn {
+      padding: 10px 18px;
+      border: 1px solid #3f3f46;
+      background: #141414;
+      color: var(--white);
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .role-btn:hover {
+      border-color: var(--primary-hover);
+      background: #241215;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .folder-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background: var(--surface-2);
+    }
+
+    .folder-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .folder-icon {
+      font-size: 26px;
+    }
+
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .act-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 9px 12px;
+      border: 1px solid #3f3f46;
+      border-radius: 7px;
+      background: #121212;
+      color: var(--white);
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .act-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .result-box {
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 8px;
+      font-weight: bold;
+      display: none;
+      font-size: 14px;
+    }
+
+    .result-allow {
+      background: var(--allow-bg);
+      color: var(--allow-text);
+      border: 1px solid var(--allow-border);
+    }
+
+    .result-deny {
+      background: var(--deny-bg);
+      color: var(--deny-text);
+      border: 1px solid var(--deny-border);
+    }
+
+    .log-box {
+      margin-top: 20px;
+      background: #0b0b0b;
+      color: #e4e4e7;
+      border: 1px solid var(--border);
+      padding: 15px;
+      border-radius: 10px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    ol {
+      padding-right: 20px;
+      margin: 0;
+    }
+
+    ol li {
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      background: #0d0d0d;
+    }
+
+    .team-names {
+      margin-top: 8px;
+      color: var(--text);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-wrap" aria-label="CODE HUB">
+      <span class="logo-code">CODE</span>
+      <span class="logo-hub">HUB</span>
+    </div>
+    <div>
+      <span class="badge">مادة البرمجة والذكاء الاصطناعي • مشروع رقم (7)</span>
+    </div>
+    <h1>الصلاحيات الأقل وحماية الملفات المدرسية</h1>
+    <p>تطبيق عملي لمبدأ أقل صلاحية (Principle of Least Privilege) لحماية البيانات والملفات داخل الشبكة المدرسية مع محاكاة تفاعلية للمجلدات.</p>
+  </header>
+
+  <div class="container">
+
+    <section class="card">
+      <h2>1. ما هو مبدأ الصلاحيات الأقل (Least Privilege)؟</h2>
+      <p>
+        هو أحد أهم قواعد أمن المعلومات، ويعني أن يحصل كل مستخدم أو برنامج على <strong>الحد الأدنى فقط من الصلاحيات</strong> التي يحتاجها لإنجاز مهامه المطلوبة، دون منحه أي صلاحيات إضافية غير ضرورية.
+      </p>
+      <div class="grid-3">
+        <div class="mini-box">
+          <h3>🔒 تقليل المخاطر</h3>
+          <p>يمنع التعديل أو الحذف غير المقصود للملفات الهامة مثل درجات الطلاب أو الاختبارات.</p>
+        </div>
+        <div class="mini-box">
+          <h3>🛡️ حصر الاختراق</h3>
+          <p>في حال تعرض حساب طالب للاختراق، لن يتمكن المخترق من الوصول لملفات الإدارة أو المعلمين.</p>
+        </div>
+        <div class="mini-box">
+          <h3>📋 تنظيم العمل</h3>
+          <p>يحدد بوضوح مسؤولية كل فرد داخل المدرسة ويسهّل تتبع أي تعديل يحدث على الملفات.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. مصفوفة الصلاحيات داخل النظام المدرسي</h2>
+      <p>يوضح الجدول التالي كيف يتم توزيع الصلاحيات بين المستخدمين داخل المدرسة:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>الدور الوظيفي</th>
+            <th>مجلد درجات واختبارات المعلمين</th>
+            <th>مجلد الأنشطة والواجبات المدرسية</th>
+            <th>إعدادات النظام والأمان</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>مدير النظام (Admin)</strong></td>
+            <td>تحكم كامل (قراءة / تعديل / حذف)</td>
+            <td>تحكم كامل (قراءة / تعديل / حذف)</td>
+            <td>صلاحية كاملة</td>
+          </tr>
+          <tr>
+            <td><strong>المعلم (Teacher)</strong></td>
+            <td>قراءة وتعديل (بدون حذف المجلد)</td>
+            <td>قراءة وتقييم ورفع ملفات</td>
+            <td>غير مسموح</td>
+          </tr>
+          <tr>
+            <td><strong>الطالب (Student)</strong></td>
+            <td>ممنوع الوصول نهائياً (Access Denied)</td>
+            <td>قراءة ورفع الواجب فقط (بدون حذف ملفات الغير)</td>
+            <td>غير مسموح</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>3. تجربة محاكاة مجلدين مدرسيين (تفاعلي)</h2>
+      <p>اختر نوع المستخدم أولاً، ثم جرّب تنفيذ العمليات المختلفة على المجلدين لمشاهدة استجابة النظام:</p>
+
+      <div class="sim-controls">
+        <strong>الخطوة (أ): اختر حساب المستخدم الحالي:</strong>
+        <div class="role-buttons">
+          <button class="role-btn active" onclick="selectRole('student', this)">👨‍🎓 حساب طالب (Student)</button>
+          <button class="role-btn" onclick="selectRole('teacher', this)">👨‍🏫 حساب معلم (Teacher)</button>
+          <button class="role-btn" onclick="selectRole('admin', this)">🛡️ مدير النظام (Admin)</button>
+        </div>
+        <p id="currentRoleText" style="margin: 12px 0 0; color: #f87171; font-weight: bold;">
+          المستخدم النشط الآن: طالب (صلاحيات محدودة جداً)
+        </p>
+      </div>
+
+      <div class="folders-grid">
+        <div class="folder-card">
+          <div class="folder-header">
+            <span class="folder-icon">📁</span>
+            <div>
+              <strong style="font-size: 17px; color: #fff;">المجلد 1: Teachers_Grades</strong>
+              <div style="font-size: 13px; color: var(--muted);">ملفات الدرجات والكنترول والاختبارات السرية</div>
+            </div>
+          </div>
+          <p style="font-size: 14px; margin: 0;">جرّب تنفيذ عملية على هذا المجلد:</p>
+          <div class="action-btns">
+            <button class="act-btn" onclick="testAccess('grades', 'read')">👁️ فتح وقراءة</button>
+            <button class="act-btn" onclick="testAccess('grades', 'edit')">✏️ تعديل الدرجات</button>
+            <button class="act-btn" onclick="testAccess('grades', 'delete')">🗑️ حذف ملف</button>
+          </div>
+          <div id="res-grades" class="result-box"></div>
+        </div>
+
+        <div class="folder-card">
+          <div class="folder-header">
+            <span class="folder-icon">📂</span>
+            <div>
+              <strong style="font-size: 17px; color: #fff;">المجلد 2: Students_Tasks</strong>
+              <div style="font-size: 13px; color: var(--muted);">ملفات الدروس المشتركة وتسليم الواجبات</div>
+            </div>
+          </div>
+          <p style="font-size: 14px; margin: 0;">جرّب تنفيذ عملية على هذا المجلد:</p>
+          <div class="action-btns">
+            <button class="act-btn" onclick="testAccess('tasks', 'read')">👁️ فتح وقراءة</button>
+            <button class="act-btn" onclick="testAccess('tasks', 'upload')">📤 رفع واجب</button>
+            <button class="act-btn" onclick="testAccess('tasks', 'delete')">🗑️ حذف ملفات الغير</button>
+          </div>
+          <div id="res-tasks" class="result-box"></div>
+        </div>
+      </div>
+
+      <div class="log-box" id="auditLog">
+        <div>[سجل المراقبة الأمني - Security Audit Log]</div>
+        <div>&gt; النظام جاهز... اختر دوراً وجرّب الوصول إلى المجلدات.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. خطوات تطبيق حماية المجلدات عملياً في المدرسة</h2>
+      <ol>
+        <li><strong>إنشاء مجموعات مستخدمين (User Groups):</strong> تقسيم الحسابات إلى (إدارة - معلمين - طلاب) بدلاً من إعطاء صلاحيات فردية عشوائية.</li>
+        <li><strong>ضبط خصائص الأمان (NTFS Permissions):</strong> تحديد صلاحية Read فقط للملفات المرجعية، ومنع صلاحية Full Control إلا لمدير النظام.</li>
+        <li><strong>تفعيل سجل المراقبة (Auditing):</strong> تسجيل أي محاولة دخول غير مصرح بها لمجلدات الدرجات.</li>
+        <li><strong>النسخ الاحتياطي الدوري (Backup):</strong> حفظ نسخة احتياطية مشفرة من الملفات الهامة خارج الشبكة المفتوحة.</li>
+      </ol>
+    </section>
+
+  </div>
+
+  <footer>
+    <div>CODE HUB • مشروع بحث مادة البرمجة والذكاء الاصطناعي</div>
+    <div class="team-names">
+      إعداد: يوسف صموئيل ملاك • مارتن مدحت ميخائيل • محمد حنفي محمد • أسامة أحمد يوسف • محمد ياسر محمد
+    </div>
+  </footer>
+
+  <script>
+    let currentRole = 'student';
+
+    const roleNames = {
+      student: 'طالب (صلاحيات محدودة جداً)',
+      teacher: 'معلم (صلاحيات تعليمية وتقييم)',
+      admin: 'مدير النظام (صلاحيات كاملة)'
+    };
+
+    function selectRole(role, btn) {
+      currentRole = role;
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('currentRoleText').innerText = 'المستخدم النشط الآن: ' + roleNames[role];
+      addLog('تم تبديل الحساب النشط إلى: ' + roleNames[role]);
+    }
+
+    function testAccess(folder, action) {
+      let allowed = false;
+      let message = '';
+
+      if (folder === 'grades') {
+        const resBox = document.getElementById('res-grades');
+        if (currentRole === 'student') {
+          allowed = false;
+          message = '❌ مرفوض (Access Denied): حساب الطالب لا يملك أي صلاحية للدخول أو التعديل على مجلد الدرجات!';
+        } else if (currentRole === 'teacher') {
+          if (action === 'read' || action === 'edit') {
+            allowed = true;
+            message = '✅ مسموح: بصفتك معلماً، يمكنك الاطلاع على درجات مادتك وتعديلها.';
+          } else {
+            allowed = false;
+            message = '❌ مرفوض: المعلم لا يملك صلاحية الحذف النهائي للملفات لحمايتها من الفقدان.';
+          }
+        } else if (currentRole === 'admin') {
+          allowed = true;
+          message = '✅ مسموح: مدير النظام يملك صلاحية التحكم الكامل (Full Control) في المجلد.';
+        }
+        showResult(resBox, allowed, message);
+        addLog(`[Teachers_Grades] محاولة (${action}) بواسطة (${currentRole}) => ${allowed ? 'نجاح' : 'رفض أمني'}`);
+      }
+
+      if (folder === 'tasks') {
+        const resBox = document.getElementById('res-tasks');
+        if (currentRole === 'student') {
+          if (action === 'read' || action === 'upload') {
+            allowed = true;
+            message = '✅ مسموح: يمكنك قراءة الدروس ورفع ملف الواجب الخاص بك فقط.';
+          } else {
+            allowed = false;
+            message = '❌ مرفوض (Access Denied): لا يمكنك حذف ملفات زملائك أو ملفات المعلم.';
+          }
+        } else if (currentRole === 'teacher') {
+          allowed = true;
+          message = '✅ مسموح: المعلم يملك صلاحية إدارة مجلد الواجبات وتنظيمه.';
+        } else if (currentRole === 'admin') {
+          allowed = true;
+          message = '✅ مسموح: مدير النظام يملك صلاحية التحكم الكامل في المجلد.';
+        }
+        showResult(resBox, allowed, message);
+        addLog(`[Students_Tasks] محاولة (${action}) بواسطة (${currentRole}) => ${allowed ? 'نجاح' : 'رفض أمني'}`);
+      }
+    }
+
+    function showResult(element, isAllowed, text) {
+      element.style.display = 'block';
+      element.className = 'result-box ' + (isAllowed ? 'result-allow' : 'result-deny');
+      element.innerText = text;
+    }
+
+    function addLog(text) {
+      const logBox = document.getElementById('auditLog');
+      const time = new Date().toLocaleTimeString('ar-EG');
+      const entry = document.createElement('div');
+      entry.innerText = `[${time}] ${text}`;
+      logBox.appendChild(entry);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>
